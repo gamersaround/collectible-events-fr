@@ -66,7 +66,8 @@ export function EventCard({ event }: EventCardProps) {
 
   const tcgTypes = Array.isArray(event.tcg_types) ? event.tcg_types : [];
   const primaryTcg = (event.primary_tcg_type ?? tcgTypes[0]) as TCGType | undefined;
-  const remainingTcgs = tcgTypes.slice(1);
+  // Show every TCG as a text badge. The primary is also the corner seal;
+  // slicing it off hid Pokémon whenever it was first / primaryTcgType.
   const ratio = event.tcg_sports_ratio;
 
   return (
@@ -118,7 +119,7 @@ export function EventCard({ event }: EventCardProps) {
           <div className="p-4 flex-1 min-w-0">
             {/* Badges */}
             <div className="flex flex-wrap gap-1 mb-2">
-              {remainingTcgs.map((tcg) => (
+              {tcgTypes.map((tcg) => (
                 <EventBadge key={tcg} tcgType={tcg as TCGType} size="sm" />
               ))}
               <FormatBadge format={event.format} />
