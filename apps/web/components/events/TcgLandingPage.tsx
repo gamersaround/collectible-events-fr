@@ -6,6 +6,7 @@ import { getEvents } from "@/lib/queries/events";
 import { EventList } from "@/components/events/EventList";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 import { eventsUrl, eventsBasePath } from "@/lib/paths";
+import { tcgLandingCopy } from "@/lib/seo/landing-copy";
 
 interface TcgLandingPageProps {
   tcgType: string;
@@ -21,14 +22,7 @@ export async function TcgLandingPage({ tcgType, locale, urlSlug }: TcgLandingPag
   const eventsRoot = eventsBasePath(locale);
 
   const isFr = locale === "fr";
-
-  const pageTitle = isFr
-    ? `Événements ${tcgLabel} en Europe`
-    : `${tcgLabel} events in Europe`;
-
-  const subtitle = isFr
-    ? `Tournois, bourses, conventions et drafts : agenda Europe mis à jour quotidiennement.`
-    : `Tournaments, trade fairs, conventions and drafts: Europe calendar updated daily.`;
+  const { title: pageTitle, subtitle, formatsHeading } = tcgLandingCopy(locale, tcgLabel);
 
   const collectionSchema = {
     "@context": "https://schema.org",
@@ -77,6 +71,7 @@ export async function TcgLandingPage({ tcgType, locale, urlSlug }: TcgLandingPag
             <h1 className="text-3xl font-bold text-gray-900">{pageTitle}</h1>
           </div>
           <p className="text-gray-600 text-lg max-w-2xl">{subtitle}</p>
+          <h2 className="text-xl font-bold text-gray-900 mt-6">{formatsHeading}</h2>
         </header>
 
         <EventList events={events} total={total} />

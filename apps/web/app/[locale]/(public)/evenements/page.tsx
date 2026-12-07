@@ -52,6 +52,7 @@ export default async function EventsPage({
 }) {
   const { locale } = await params;
   const sp = await searchParams;
+  const t = await getTranslations({ locale, namespace: "events" });
   const filters = parseFiltersFromParams(sp);
   const page = parseInt((sp.page as string) ?? "1", 10) || 1;
 
@@ -66,10 +67,10 @@ export default async function EventsPage({
   const collectionSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: isFr ? "Événements cartes à collectionner en Europe" : "Collectible card events in Europe",
+    name: isFr ? "Salons TCG, conventions et card shows en Europe" : "TCG card shows and conventions in Europe",
     description: isFr
-      ? "Tous les tournois, bourses et conventions de cartes à collectionner en Europe (France, Belgique, Royaume-Uni…)."
-      : "All tournaments, trade fairs and conventions for collectible cards in Europe (France, Belgium, UK…).",
+      ? "Tous les tournois, bourses, card shows et conventions de cartes à collectionner en Europe (France, Belgique, Royaume-Uni…)."
+      : "All tournaments, card shows, trade fairs and conventions for collectible cards in Europe (France, Belgium, UK…).",
     url: eventsUrl(locale),
     mainEntity: {
       "@type": "ItemList",
@@ -92,7 +93,7 @@ export default async function EventsPage({
       />
     <div className="container py-8">
       <h1 className="text-2xl font-bold text-gray-900 mb-8">
-        {/* Heading is rendered by EventList */}
+        {t("title")}
       </h1>
 
       <div className="flex flex-col md:flex-row gap-8">

@@ -36,7 +36,7 @@
     "compactLabel": "Digest · every 2 weeks"
   },
   "home": {
-    "heroTagline": "All collectible card events, in one place.",
+    "heroTagline": "TCG fairs, conventions and card shows across Europe, in one place.",
     "heroSubTagline": "TCG · NBA · Sports · and more.",
     "ctaEvents": "View events",
     "ctaMap": "Interactive map",
@@ -73,20 +73,20 @@
     "subtitle": "Events highlighted for today."
   },
   "events": {
-    "title": "Collectible card events",
+    "title": "TCG fairs, conventions and card shows in Europe",
     "foundOne": "{count} event found",
     "foundOther": "{count} events found",
     "noEventsTitle": "No events found",
     "noEventsDescription": "Try changing your filters or check back later.",
     "spotsAbbr": "spots",
-    "metaTitleDefault": "Collectible card events in Europe",
-    "metaTitleWithTcg": "{tcg} events in Europe",
-    "metaDescription": "All {tcg} events: tournaments, trade fairs, conventions, drafts. Calendar updated in real time."
+    "metaTitleDefault": "TCG fairs, conventions and card shows in Europe",
+    "metaTitleWithTcg": "{tcg} conventions, tournaments and card shows in Europe",
+    "metaDescription": "All {tcg} events: tournaments, card shows, trade fairs, conventions, drafts. Calendar updated in real time."
   },
   "eventDetail": {
     "backLink": "Back to events",
     "dateTitle": "Date & times",
-    "locationTitle": "Location",
+    "locationTitle": "Address and venue",
     "viewOnMap": "View on map",
     "priceTitle": "Entry fee",
     "maxParticipants": "{count} spots maximum",

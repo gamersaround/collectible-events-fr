@@ -1,6 +1,8 @@
 import { urlFor } from "@/lib/sanity/image";
 import type { EventRow } from "@/lib/queries/events";
 import { eventsUrl } from "@/lib/paths";
+import { TCG_CONFIG, TCGType } from "@agenda-cartes/shared";
+import { eventSeoDescription } from "@/lib/seo/event-meta";
 
 interface EventSchemaProps {
   event: EventRow;
@@ -103,20 +105,31 @@ export function EventSchema({ event, locale }: EventSchemaProps) {
   const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://www.cardagenda.com";
   const eventUrl = eventsUrl(locale, event.slug);
 
-  // Locale-aware description: visible Sanity text first, meta description as
-  // fallback, omit entirely if nothing is available (GSC TOUL-166).
-  const description =
-    (locale === "en"
-      ? event.meta_description_en || event.meta_description_fr
-      : event.meta_description_fr || event.meta_description_en) ||
-    event.description ||
-    undefined;
+  const description = eventSeoDescription(
+    {
+      title: event.title,
+      city: event.city,
+      startsAt: event.starts_at,
+      endsAt: event.ends_at,
+      venueName: event.venue_name,
+      description: event.description,
+      metaDescriptionFr: event.meta_description_fr,
+      metaDescriptionEn: event.meta_description_en,
+    },
+    locale === "en" ? "en" : "fr"
+  );
+
+  const about = event.tcg_types
+    .map((tcg) => TCG_CONFIG[tcg as TCGType]?.label)
+    .filter(Boolean)
+    .map((name) => ({ "@type": "Thing" as const, name }));
 
   const schema = {
     "@context": "https://schema.org",
     "@type": "Event",
     name: event.title,
-    ...(description !== undefined ? { description } : {}),
+    description,
+    inLanguage: locale === "en" ? "en-GB" : "fr-FR",
     startDate: localNaiveToTzIso(event.starts_at, event.country),
     ...(event.ends_at
       ? { endDate: localNaiveToTzIso(event.ends_at, event.country) }
@@ -127,6 +140,7 @@ export function EventSchema({ event, locale }: EventSchemaProps) {
         : "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     url: eventUrl,
+    ...(about.length > 0 ? { about } : {}),
     ...(event.image
       ? {
           image: urlFor(event.image).width(1200).height(630).auto("format").url(),
