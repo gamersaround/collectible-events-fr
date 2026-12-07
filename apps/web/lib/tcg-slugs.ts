@@ -12,3 +12,8 @@ export const TCG_SLUG_MAP: Record<string, string> = {
 };
 
 export const TCG_LANDING_SLUGS = Object.keys(TCG_SLUG_MAP);
+
+/** TCGType enum value → public URL slug. */
+export const TCG_TYPE_TO_SLUG: Record<string, string> = Object.fromEntries(
+  Object.entries(TCG_SLUG_MAP).map(([slug, type]) => [type, slug])
+);

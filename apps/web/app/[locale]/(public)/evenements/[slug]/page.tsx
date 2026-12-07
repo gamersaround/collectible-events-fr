@@ -30,6 +30,8 @@ import { TCGType, TCG_CONFIG } from "@agenda-cartes/shared";
 import { TcgLandingPage } from "@/components/events/TcgLandingPage";
 import { GeoLandingPage } from "@/components/events/GeoLandingPage";
 import { TCG_SLUG_MAP, TCG_LANDING_SLUGS } from "@/lib/tcg-slugs";
+import { tcgLandingCopy } from "@/lib/seo/landing-copy";
+import { eventSeoDescription, eventSeoTitle } from "@/lib/seo/event-meta";
 import { eventsUrl, eventsPath, eventsBasePath } from "@/lib/paths";
 import {
   citySlug,
@@ -108,12 +110,7 @@ export async function generateMetadata({
   if (slug in TCG_SLUG_MAP) {
     const tcgType = TCG_SLUG_MAP[slug];
     const config = TCG_CONFIG[tcgType as TCGType];
-    const title = locale === "fr"
-      ? `Événements ${config.label} en Europe : tournois, bourses et conventions`
-      : `${config.label} events in Europe: tournaments, trade fairs and conventions`;
-    const description = locale === "fr"
-      ? `Tous les événements ${config.label} en Europe (France, Belgique, Royaume-Uni…) : tournois, bourses, conventions, drafts. Agenda mis à jour quotidiennement.`
-      : `All ${config.label} events in Europe (France, Belgium, UK…): tournaments, trade fairs, conventions, drafts. Calendar updated daily.`;
+    const { title, description } = tcgLandingCopy(locale, config.label);
     return {
       title,
       description,
@@ -161,22 +158,29 @@ export async function generateMetadata({
   }
 
   const dateLocale = locale as "fr" | "en";
-  const fallback = `${event.title} : ${event.city}, ${formatDateFr(event.starts_at, "EEEE d MMMM yyyy", dateLocale)}`;
-  const description =
-    (locale === "en"
-      ? event.meta_description_en || event.meta_description_fr
-      : event.meta_description_fr || event.meta_description_en) ||
-    event.description ||
-    fallback;
+  const title = eventSeoTitle({ title: event.title, city: event.city });
+  const description = eventSeoDescription(
+    {
+      title: event.title,
+      city: event.city,
+      startsAt: event.starts_at,
+      endsAt: event.ends_at,
+      venueName: event.venue_name,
+      description: event.description,
+      metaDescriptionFr: event.meta_description_fr,
+      metaDescriptionEn: event.meta_description_en,
+    },
+    dateLocale
+  );
   return {
-    title: event.title,
+    title,
     description,
     alternates: {
       canonical: eventsUrl(locale, slug),
       languages: languageAlts(slug, slug),
     },
     openGraph: {
-      title: event.title,
+      title,
       description,
       type: "website",
       // When the event has an official Sanity image, prefer it over the
@@ -297,6 +301,11 @@ export default async function EventDetailPage({
             <h1 className={`text-3xl font-bold text-gray-900 mb-3 ${isCancelled ? "line-through opacity-60" : ""}`}>
               {event.title}
             </h1>
+            <p className="text-gray-700 font-medium mb-3">
+              {event.city}
+              {" · "}
+              {formatDateFr(event.starts_at, "EEEE d MMMM yyyy", dateLocale)}
+            </p>
 
             {nextEdition && nextEdition.slug !== event.slug && (
               <div className="mb-4 border border-blue-200 bg-blue-50 rounded-xl px-4 py-3 text-sm text-blue-900">
@@ -325,10 +334,10 @@ export default async function EventDetailPage({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
             {/* Date & time */}
             <div className="bg-white border border-gray-200 rounded-xl p-5">
-              <div className="flex items-center gap-2 text-blue-600 font-semibold mb-3">
+              <h2 className="flex items-center gap-2 text-blue-600 font-semibold mb-3 text-base">
                 <Calendar className="h-5 w-5" />
                 {t("dateTitle")}
-              </div>
+              </h2>
               <p className="text-gray-900 font-medium">
                 {formatEventDateRange(event.starts_at, event.ends_at, dateLocale)}
               </p>
@@ -336,10 +345,10 @@ export default async function EventDetailPage({
 
             {/* Location */}
             <div className="bg-white border border-gray-200 rounded-xl p-5">
-              <div className="flex items-center gap-2 text-blue-600 font-semibold mb-3">
+              <h2 className="flex items-center gap-2 text-blue-600 font-semibold mb-3 text-base">
                 <MapPin className="h-5 w-5" />
                 {t("locationTitle")}
-              </div>
+              </h2>
               {event.venue_name && (
                 <p className="font-medium text-gray-900">{event.venue_name}</p>
               )}
@@ -376,10 +385,10 @@ export default async function EventDetailPage({
 
             {/* Entry fee */}
             <div className="bg-white border border-gray-200 rounded-xl p-5">
-              <div className="flex items-center gap-2 text-blue-600 font-semibold mb-3">
+              <h2 className="flex items-center gap-2 text-blue-600 font-semibold mb-3 text-base">
                 <Euro className="h-5 w-5" />
                 {t("priceTitle")}
-              </div>
+              </h2>
               <p className={`font-medium text-lg ${event.entry_fee === 0 ? "text-green-600" : "text-gray-900"}`}>
                 {formatEntryFee(event.entry_fee, freeLabel, unknownFeeLabel)}
               </p>
@@ -394,10 +403,10 @@ export default async function EventDetailPage({
             {/* Organizer */}
             {(event.organizer_name || event.organizer_contact || event.website_url) && (
               <div className="bg-white border border-gray-200 rounded-xl p-5">
-                <div className="flex items-center gap-2 text-blue-600 font-semibold mb-3">
+                <h2 className="flex items-center gap-2 text-blue-600 font-semibold mb-3 text-base">
                   <Users className="h-5 w-5" />
                   {t("organizerTitle")}
-                </div>
+                </h2>
                 {event.organizer_name && (
                   <p className="font-medium text-gray-900">{event.organizer_name}</p>
                 )}

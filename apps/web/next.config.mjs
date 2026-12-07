@@ -47,6 +47,16 @@ const nextConfig = {
         destination: "/fr/evenements/:slug",
         permanent: true,
       },
+      {
+        source: "/en/evenements",
+        destination: "/en/events",
+        permanent: true,
+      },
+      {
+        source: "/en/evenements/:slug",
+        destination: "/en/events/:slug",
+        permanent: true,
+      },
     ];
   },
   async rewrites() {

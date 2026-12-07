@@ -10,6 +10,7 @@ import { FeaturedEventsSection } from "@/components/events/FeaturedEventsSection
 import { ArticleCard } from "@/components/articles/ArticleCard";
 import { TCG_CONFIG } from "@agenda-cartes/shared";
 import { eventsBasePath } from "@/lib/paths";
+import { TCG_TYPE_TO_SLUG } from "@/lib/tcg-slugs";
 import { NewsletterSignup } from "@/components/layout/NewsletterSignup";
 import { CountryFlagBar } from "@/components/home/CountryFlagBar";
 
@@ -129,7 +130,7 @@ export default async function HomePage({
             {Object.entries(TCG_CONFIG).map(([key, config], i) => (
               <Link
                 key={key}
-                href={`${eventsBasePath(locale)}?tcg=${key}`}
+                href={`${eventsBasePath(locale)}/${TCG_TYPE_TO_SLUG[key] ?? key}`}
                 prefetch={false}
                 className={`inline-flex items-center gap-1.5 px-4 py-2 text-sm font-bold border-2 border-black shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all ${STICKER_ROTATIONS[i % STICKER_ROTATIONS.length]} ${config.bgColor} ${config.color}`}
               >

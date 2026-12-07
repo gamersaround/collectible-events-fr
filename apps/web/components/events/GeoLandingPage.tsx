@@ -113,6 +113,15 @@ export async function GeoLandingPage({
         <header className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-3">{title}</h1>
           <p className="text-gray-600 text-lg max-w-2xl">{description}</p>
+          <h2 className="text-xl font-bold text-gray-900 mt-6">
+            {match.kind === "city"
+              ? isFr
+                ? `Bourses, card shows et tournois à ${match.displayName}`
+                : `Card shows, trade fairs and tournaments in ${match.displayName}`
+              : isFr
+                ? `Bourses, card shows et tournois ${match.prepFr} ${match.label}`
+                : `Card shows, trade fairs and tournaments in ${match.label}`}
+          </h2>
           {match.kind === "city" && match.countryCode && (
             <p className="mt-3">
               <Link

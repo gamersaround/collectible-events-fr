@@ -36,7 +36,7 @@
     "compactLabel": "Digest · toutes les 2 semaines"
   },
   "home": {
-    "heroTagline": "Tous les événements cartes de collection, en un seul endroit.",
+    "heroTagline": "Salons TCG, conventions et card shows d'Europe, en un seul endroit.",
     "heroSubTagline": "TCG · NBA · Foot · et bien plus.",
     "ctaEvents": "Voir les événements",
     "ctaMap": "Carte interactive",
@@ -73,20 +73,20 @@
     "subtitle": "Événements mis en avant pour aujourd’hui."
   },
   "events": {
-    "title": "Événements cartes à collectionner",
+    "title": "Salons TCG, conventions et card shows en Europe",
     "foundOne": "{count} événement trouvé",
     "foundOther": "{count} événements trouvés",
     "noEventsTitle": "Aucun événement trouvé",
     "noEventsDescription": "Essayez de modifier vos filtres ou revenez plus tard.",
     "spotsAbbr": "pl.",
-    "metaTitleDefault": "Événements cartes à collectionner en Europe",
-    "metaTitleWithTcg": "Événements {tcg} en Europe",
-    "metaDescription": "Tous les {tcg} : tournois, bourses, conventions, drafts. Agenda mis à jour en temps réel."
+    "metaTitleDefault": "Salons TCG, conventions et card shows en Europe",
+    "metaTitleWithTcg": "Conventions, tournois et bourses {tcg} en Europe",
+    "metaDescription": "Tous les {tcg} : tournois, bourses, card shows, conventions, drafts. Agenda mis à jour en temps réel."
   },
   "eventDetail": {
     "backLink": "Retour aux événements",
     "dateTitle": "Date et horaires",
-    "locationTitle": "Lieu",
+    "locationTitle": "Adresse et lieu",
     "viewOnMap": "Voir sur la carte",
     "priceTitle": "Tarif",
     "maxParticipants": "{count} places maximum",

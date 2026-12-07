@@ -159,19 +159,19 @@ export function geoPageCopy(
   if (match.kind === "country") {
     const place = match.label;
     const title = isFr
-      ? `Événements cartes à collectionner ${match.prepFr} ${place}`
-      : `Collectible card events in ${place}`;
+      ? `Salons TCG, card shows et conventions ${match.prepFr} ${place}`
+      : `TCG card shows and conventions in ${place}`;
     const description = isFr
-      ? `Tournois, bourses et conventions de cartes à collectionner ${match.prepFr} ${place} : Pokémon, Magic, Yu-Gi-Oh, cartes sportives. Agenda Europe.`
-      : `Collectible card tournaments, trade fairs and conventions in ${place}: Pokémon, Magic, Yu-Gi-Oh, sports cards. Europe calendar.`;
+      ? `Bourses, card shows, salons TCG et conventions de cartes à collectionner ${match.prepFr} ${place} : Pokémon, Magic, Yu-Gi-Oh, cartes sportives. Agenda Europe.`
+      : `Card shows, TCG fairs and collectible card conventions in ${place}: Pokémon, Magic, Yu-Gi-Oh, sports cards. Europe calendar.`;
     return { title, description };
   }
   const city = match.displayName;
   const title = isFr
-    ? `Événements cartes à collectionner à ${city}`
-    : `Collectible card events in ${city}`;
+    ? `Salons TCG, card shows et conventions à ${city}`
+    : `TCG card shows and conventions in ${city}`;
   const description = isFr
-    ? `Tournois, bourses et conventions de cartes à collectionner à ${city} : Pokémon, Magic, Yu-Gi-Oh, cartes sportives. Agenda Europe.`
-    : `Collectible card tournaments, trade fairs and conventions in ${city}: Pokémon, Magic, Yu-Gi-Oh, sports cards. Europe calendar.`;
+    ? `Bourses, card shows, salons TCG et conventions de cartes à collectionner à ${city} : Pokémon, Magic, Yu-Gi-Oh, cartes sportives. Agenda Europe.`
+    : `Card shows, TCG fairs and collectible card conventions in ${city}: Pokémon, Magic, Yu-Gi-Oh, sports cards. Europe calendar.`;
   return { title, description };
 }
