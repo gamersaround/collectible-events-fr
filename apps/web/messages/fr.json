@@ -100,7 +100,12 @@
     "nextEdition": "Édition suivante : {title}",
     "nextEditionLink": "Voir l'édition suivante",
     "free": "Gratuit",
-    "feeNotListed": "Non mentionné"
+    "feeNotListed": "Non mentionné",
+    "addToCalendar": "Ajouter au calendrier",
+    "addGoogle": "Google Agenda",
+    "addApple": "Calendrier Apple",
+    "addOutlook": "Outlook",
+    "addIcs": "Fichier .ics"
   },
   "likes": {
     "like": "J'aime",
