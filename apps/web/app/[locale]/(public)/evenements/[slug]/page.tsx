@@ -19,6 +19,7 @@ import { countryCode } from "@/lib/countries";
 import { urlFor } from "@/lib/sanity/image";
 import { EventBadge, FormatBadge } from "@/components/events/EventBadge";
 import { EventLikeButton } from "@/components/events/EventLikeButton";
+import { AddToCalendar } from "@/components/events/AddToCalendar";
 import { EventSchema } from "@/components/events/EventSchema";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 import {
@@ -341,6 +342,17 @@ export default async function EventDetailPage({
               <p className="text-gray-900 font-medium">
                 {formatEventDateRange(event.starts_at, event.ends_at, dateLocale)}
               </p>
+              {!isCancelled && (
+                <AddToCalendar
+                  event={event}
+                  locale={locale}
+                  groupLabel={t("addToCalendar")}
+                  googleLabel={t("addGoogle")}
+                  appleLabel={t("addApple")}
+                  outlookLabel={t("addOutlook")}
+                  icsLabel={t("addIcs")}
+                />
+              )}
             </div>
 
             {/* Location */}

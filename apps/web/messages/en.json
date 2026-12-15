@@ -100,7 +100,12 @@
     "nextEdition": "Next edition: {title}",
     "nextEditionLink": "View next edition",
     "free": "Free",
-    "feeNotListed": "Not listed"
+    "feeNotListed": "Not listed",
+    "addToCalendar": "Add to calendar",
+    "addGoogle": "Google Calendar",
+    "addApple": "Apple Calendar",
+    "addOutlook": "Outlook",
+    "addIcs": "Download .ics"
   },
   "likes": {
     "like": "Like",
