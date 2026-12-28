@@ -25,11 +25,11 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "home" });
 
   return {
-    title: "CardAgenda : " + (locale === "fr"
-      ? "Agenda des événements cartes à collectionner"
-      : "Collectible card event calendar"),
+    title: locale === "fr"
+      ? "Bourse cartes Pokémon et salons TCG en Europe"
+      : "Collectible card event calendar",
     description: locale === "fr"
-      ? "Tous les événements cartes de collection en Europe (France, Belgique, Royaume-Uni…) : tournois Pokémon, Magic the Gathering, Yu-Gi-Oh!, NBA, foot. Gratuit, mis à jour en continu."
+      ? "Bourses cartes Pokémon et salons TCG en France et Belgique : dates, villes, Pokémon, Magic, Yu-Gi-Oh. Agenda gratuit, mis à jour en continu."
       : "All collectible card events in Europe (France, Belgium, UK…): Pokémon, Magic, Yu-Gi-Oh!, NBA, football cards. Free, updated continuously.",
     openGraph: {
       title: "CardAgenda",
