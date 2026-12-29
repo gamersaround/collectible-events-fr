@@ -23,6 +23,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "home" });
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://www.cardagenda.com";
+  const otherLocale = locale === "fr" ? "en" : "fr";
 
   return {
     title: locale === "fr"
@@ -31,6 +33,14 @@ export async function generateMetadata({
     description: locale === "fr"
       ? "Bourses cartes Pokémon et salons TCG en France et Belgique : dates, villes, Pokémon, Magic, Yu-Gi-Oh. Agenda gratuit, mis à jour en continu."
       : "All collectible card events in Europe (France, Belgium, UK…): Pokémon, Magic, Yu-Gi-Oh!, NBA, football cards. Free, updated continuously.",
+    alternates: {
+      canonical: `${appUrl}/${locale}`,
+      languages: {
+        [locale]: `${appUrl}/${locale}`,
+        [otherLocale]: `${appUrl}/${otherLocale}`,
+        "x-default": `${appUrl}/fr`,
+      },
+    },
     openGraph: {
       title: "CardAgenda",
       description: t("heroTagline"),
