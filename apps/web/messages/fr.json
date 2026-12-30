@@ -9,7 +9,7 @@
     "switchLanguage": "Switch to English"
   },
   "footer": {
-    "tagline": "Le répertoire des événements de cartes à collectionner. Pokémon, Magic, Yu-Gi-Oh, One Piece et plus.",
+    "tagline": "Le répertoire des événements de cartes à collectionner. TCG, sport, collection.",
     "navigationTitle": "Navigation",
     "gamesTitle": "Jeux",
     "allEvents": "Tous les événements",
@@ -36,7 +36,7 @@
     "compactLabel": "Digest · toutes les 2 semaines"
   },
   "home": {
-    "heroTagline": "Salons TCG, conventions et card shows d'Europe, en un seul endroit.",
+    "heroTagline": "Bourses et salons de cartes d'Europe : TCG, sport, collection.",
     "heroSubTagline": "TCG · NBA · Foot · et bien plus.",
     "ctaEvents": "Voir les événements",
     "ctaMap": "Carte interactive",
