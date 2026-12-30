@@ -25,10 +25,10 @@ export async function generateMetadata({
   const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://www.cardagenda.com";
   const otherLocale = locale === "fr" ? "en" : "fr";
   const title = locale === "fr"
-    ? "Bourses cartes : TCG, sport et collection"
+    ? "Salons et bourses de cartes : TCG, sport"
     : "Collectible card event calendar";
   const description = locale === "fr"
-    ? "Bourses et salons de cartes en France et Belgique : TCG, sport et collection. Pokémon, Magic, NBA, foot. Agenda gratuit, mis à jour en continu."
+    ? "Salons, bourses et card shows en France et Belgique : TCG, sport, collection. Pokémon, Magic, NBA, foot. Agenda gratuit, mis à jour en continu."
     : "All collectible card events in Europe (France, Belgium, UK…): Pokémon, Magic, Yu-Gi-Oh!, NBA, football cards. Free, updated continuously.";
 
   return {
