@@ -9,7 +9,7 @@
     "switchLanguage": "Passer en français"
   },
   "footer": {
-    "tagline": "The directory for collectible card game events. Pokémon, Magic, Yu-Gi-Oh, One Piece and more.",
+    "tagline": "The directory for collectible card events. TCG, sports and collections.",
     "navigationTitle": "Navigation",
     "gamesTitle": "Games",
     "allEvents": "All events",
@@ -36,7 +36,7 @@
     "compactLabel": "Digest · every 2 weeks"
   },
   "home": {
-    "heroTagline": "TCG fairs, conventions and card shows across Europe, in one place.",
+    "heroTagline": "Card fairs across Europe: TCG, sports and collectibles, in one place.",
     "heroSubTagline": "TCG · NBA · Sports · and more.",
     "ctaEvents": "View events",
     "ctaMap": "Interactive map",
